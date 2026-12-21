@@ -1,0 +1,54 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paper Atlas · 论文图表馆</title><link rel="icon" href="data:,"><link rel="stylesheet" href="/style.css">
+<header><div class="row wrap"><b class="logo"><i></i>Paper Atlas</b><nav><button id="home">展览馆</button><button id="play">试图区</button><button id="studio">工作台</button></nav><button class="primary" id="add">＋ AI 导入图表</button></div></header>
+<main class="wrap">
+<div id="gallery">
+<div class="row intro"><div><small>FIGURES　 /　 PALETTES　 /　 PAPERS</small><h1>论文图表馆</h1><p>收藏论文中的好设计，搭配自己的数据与颜色。</p></div><div id="art"></div></div>
+<div class="row filters"><nav id="tabs"></nav><div class="row"><select id="filterType" aria-label="图表类型筛选"><option value="">全部图表类型</option></select><select id="filterVenue" aria-label="论文发表刊物筛选"></select><input id="query" type="search" placeholder="搜索名称、论文、刊物、色号…"></div></div>
+<div id="cards"></div></div>
+<div id="lab" hidden>
+<div class="row"><h2>试图区</h2><nav id="modes"><button data-mode="styles">样式对比</button><button data-mode="colors">配色对比</button><button data-mode="free">自由对比</button></nav></div>
+<div class="layout"><section id="inputs">
+<div class="row"><b>共享数据</b><label class="file">导入 CSV / TSV<input hidden type="file" id="importData" accept=".csv,.tsv,.txt"></label></div>
+<p>粘贴 Excel 表格，首行为系列名，首列为横轴标签。直接编辑可增删行列。</p>
+<textarea id="shared" rows="9" spellcheck="false" aria-label="试图数据"></textarea>
+<div class="row"><button id="transpose">行列转置</button><button id="fromWork">使用工作台数据</button></div>
+<div class="grid"><label>横轴标题<input id="labX"></label><label>纵轴标题<input id="labY"></label></div>
+<label>分段模板的前段行数<input type="number" id="boundary" min="1" placeholder="可选，仅单系列"></label>
+<button id="saveData">收藏数据集</button><p id="labStatus" role="status"></p>
+</section><div class="board">
+<section><label id="pickStyle">图表样式<select id="template"></select></label>
+<div id="pickColor"><div class="row"><b>共享色卡</b><nav><button id="reverse">反转</button><button id="shuffle">打乱</button></nav></div><div id="chips"></div>
+<label>色号顺序<input id="order"></label></div>
+<button class="primary" id="pair">＋ 加入对比</button></section>
+<p id="count"></p><div id="results"></div></div></div></div>
+<div id="work" hidden>
+<div class="row"><h2>绘图工作台</h2><nav><button id="saveTemplate">收藏为样式</button><button class="primary" id="save">＋ 保存为新作品</button></nav></div>
+<div class="layout"><section id="editor"><b id="editing"></b><label>来源论文<input id="paper" placeholder="论文标题（可选）"></label><label>论文发表刊物<input id="venue" placeholder="会议或期刊，如 SIGCOMM"></label><div class="row"><button id="saveMeta">保存论文信息</button><small id="metaStatus" role="status"></small></div><hr><div class="grid">
+<label>图表类型<select id="type"><option value="bar">分组柱状图</option><option value="line">折线图</option><option value="step">阶梯图</option></select></label>
+<label>描边风格<select id="style"><option value="classic">经典粗框</option><option value="fine">细描边</option><option value="light">极简</option></select></label>
+<label>网格<select id="grid"><option value="both">双向虚线</option><option value="y">水平虚线</option><option value="none">无网格</option></select></label>
+<label id="mk">数据点<select id="marker"><option value="on">圆点</option><option value="off">隐藏</option></select></label>
+</div><label id="thickness"></label><input type="range" min="1" max="10" id="weight">
+<div class="row" style="margin-top:20px"><b>数据表</b><label class="file">导入 CSV / TSV<input hidden type="file" id="file" accept=".csv,.tsv,.txt"></label></div>
+<p class="hint" id="help"></p>
+<textarea id="data" rows="8" spellcheck="false" aria-label="数据表"></textarea>
+<div class="row"><button id="csv">下载数据</button><button id="reset">恢复示例</button></div>
+<h3>图表标注</h3>
+<label>纵轴标题<input id="ylabel"></label>
+<div class="grid"><label>横轴标题<input id="xlabel"></label><label>图例位置<select id="legend"><option value="top">图内上方</option><option value="right">右下角</option><option value="outside">图外上方</option><option value="none">隐藏</option></select></label></div>
+<label>图注<input id="caption" placeholder="可留空"></label>
+<div id="segment"><h3>分段统计</h3>
+<div class="grid"><label>前段最后一行序号<input id="split" type="number" min="1" placeholder="留空取消分段"></label><label>均值图例<input id="mean"></label></div>
+<label>分界线图例<input id="event"></label></div>
+<details><summary>纵轴范围与精度</summary><div class="grid">
+<label>下限<input id="low" placeholder="自动"></label><label>上限<input id="high" placeholder="自动"></label><label>刻度间隔<input id="step" placeholder="自动"></label><label>小数位数<input id="precision" placeholder="自动"></label></div>
+<small>默认根据数据调整。截断柱状图纵轴会放大视觉差异，投稿前请检查。</small></details>
+</section>
+<section id="output"><div class="row"><b>实时预览</b><div class="row"><button id="print">打印 / PDF</button><button id="svg">导出 SVG</button><button class="primary" id="png">导出 PNG ×3</button></div></div>
+<div id="preview"></div><div id="status" role="status"></div><hr><div class="row"><b>系列配色</b><button id="keep">收藏当前色卡</button></div>
+<select id="pal"></select><div id="swatches"></div><input id="hex" aria-label="十六进制色号"><p>点击色块调色，或输入 1–16 个用空格分隔的 HEX 色号。</p>
+</section></div></div></main>
+<dialog id="modal"><div class="row"><h2 id="title"></h2><button onclick="this.closest('dialog').close()">关闭</button></div><div id="body"></div></dialog>
+<footer class="wrap">Paper Atlas　 /　示例数据仅供试排　 ·　 保存到本地仓库</footer>
+<script src="/plot.js"></script><script src="/app.js"></script></html>
